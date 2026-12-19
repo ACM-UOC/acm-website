@@ -16,11 +16,11 @@ cp -r public website
 zip -r website.zip website
 
 # upload
-scp $SSH_OPTS website.zip $SSH_HOST:~/
-scp $SSH_OPTS server/htaccess $SSH_HOST:~/public_html/.htaccess
+scp "$SSH_OPTS" website.zip $SSH_HOST:~/
+scp "$SSH_OPTS" server/htaccess $SSH_HOST:~/public_html/.htaccess
 
 # deploy in the server
-ssh $SSH_OPTS $SSH_HOST << 'ENDSSH'
+ssh "$SSH_OPTS" $SSH_HOST <<'ENDSSH'
 rm -rf ~/website
 unzip website.zip
 
@@ -29,5 +29,5 @@ pkill -u uochosting -f "next-server" || true
 sleep 1
 
 pm2 delete acm-website
-pm2 start ~/website/server.js --name acm-website
+PORT=3002 pm2 start ~/website/server.js --name acm-website
 ENDSSH
